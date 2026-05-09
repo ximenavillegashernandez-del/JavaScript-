@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi portafolio JavaScript</title>
+
+<link rel="stylesheet" href="mi_estilo.css">
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 1: GSAP -->
+<!-- ========================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 2: SWIPER -->
+<!-- ========================= -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 3: CHART.JS -->
+<!-- ========================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+color:white;
+}
+
+nav{
+background:#111827;
+padding:15px;
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+gap:30px;
+list-style:none;
+padding:0;
+margin:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.portada{
+text-align:center;
+padding:80px 20px;
+}
+
+.portada h1{
+font-size:55px;
+}
+
+.portada h2{
+color:#38bdf8;
+}
+
+.portada img{
+width:180px;
+margin-top:20px;
+}
+
+.contenido{
+padding:60px 10%;
+text-align:center;
+}
+
+.contenido h2{
+color:#38bdf8;
+font-size:35px;
+margin-bottom:20px;
+}
+
+.swiper{
+width:80%;
+height:350px;
+margin:auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.swiper img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+canvas{
+background:white;
+padding:20px;
+border-radius:20px;
+width:80% !important;
+max-width:800px;
+margin:auto;
+}
+
+footer{
+text-align:center;
+padding:25px;
+background:#020617;
+margin-top:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ -->
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#biblioteca1">GSAP</a></li>
+<li><a href="#biblioteca2">Swiper</a></li>
+<li><a href="#biblioteca3">Chart.js</a></li>
+</ul>
+</nav>
+
+<!-- PORTADA -->
+<section id="inicio" class="portada">
+
+<h1 id="titulo">Mi portafolio JavaScript</h1>
+
+<h2>Equipo salsa verde</h2>
+
+<p>Campus UVM San Rafael</p>
+<p>Docente: Eliud Medina</p>
+
+<img src="logo_uvm.png" alt="Logo UVM">
+
+</section>
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 1 -->
+<!-- ========================= -->
+<section id="biblioteca1" class="contenido">
+
+<h2>Biblioteca 1: GSAP</h2>
+
+<p>
+Se utilizó GSAP para animar el título principal del portafolio.
+</p>
+
+</section>
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 2 -->
+<!-- ========================= -->
+<section id="biblioteca2" class="contenido">
+
+<h2>Biblioteca 2: Swiper</h2>
+
+<p>
+Se integró un carrusel interactivo de imágenes.
+</p>
+
+<br>
+
+<div class="swiper">
+<div class="swiper-wrapper">
+
+<div class="swiper-slide">
+<img src="img1.jpg">
+</div>
+
+<div class="swiper-slide">
+<img src="img2.jpg">
+</div>
+
+<div class="swiper-slide">
+<img src="img3.jpg">
+</div>
+
+</div>
+
+<div class="swiper-pagination"></div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- BIBLIOTECA 3 -->
+<!-- ========================= -->
+<section id="biblioteca3" class="contenido">
+
+<h2>Biblioteca 3: Chart.js</h2>
+
+<p>
+Se agregó una gráfica de barras sobre los ODS.
+</p>
+
+<br>
+
+<canvas id="grafica"></canvas>
+
+</section>
+
+<footer>
+<p>© 2026 - Portafolio JavaScript</p>
+</footer>
+
+<script>
+
+/* ========================= */
+/* GSAP */
+/* ========================= */
+gsap.from("#titulo",{
+duration:2,
+y:-120,
+opacity:0,
+scale:0.5,
+ease:"bounce"
+});
+
+/* ========================= */
+/* SWIPER */
+/* ========================= */
+new Swiper('.swiper',{
+loop:true,
+autoplay:{
+delay:2500
+},
+pagination:{
+el:'.swiper-pagination',
+clickable:true
+}
+});
+
+/* ========================= */
+/* CHART.JS */
+/* ========================= */
+const ctx = document.getElementById('grafica');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Educación','Agua limpia','Energía','Tecnología'],
+datasets:[{
+label:'Avance',
+data:[90,80,85,95],
+backgroundColor:[
+'#38bdf8',
+'#22c55e',
+'#f59e0b',
+'#ef4444'
+]
+}]
+},
+options:{
+responsive:true,
+scales:{
+y:{
+beginAtZero:true
+}
+}
+}
+});
+
+</script>
+
+</body>
+</html>

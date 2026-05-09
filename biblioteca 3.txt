@@ -1,0 +1,17 @@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="grafica"></canvas>
+
+<script>
+const ctx = document.getElementById('grafica');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Educación','Agua','Energía'],
+datasets:[{
+data:[90,80,95]
+}]
+}
+});
+</script>
